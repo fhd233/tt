@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자연이 들려주는 이야기 | 봄날의 피크닉 북클럽</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: 손글씨(Amatic SC, Gaegu) 및 세리프/산세리프(Gowun Batang, Pretendard) 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Caveat:wght@600&family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'willow-green': '#A4C65E',
+                        'meadow-green': '#7C9A48',
+                        'spring-sky': '#DCE8F2',
+                        'blossom-pink': '#F4D5D8',
+                        'bark-brown': '#4A3321',
+                        'poppy-red': '#D94E34',
+                        'seaside-blue': '#7CA3C4',
+                        'paper-white': '#F8F9FA',
+                    },
+                    fontFamily: {
+                        'hand-kr': ['"Gaegu"', 'cursive'],
+                        'hand-en': ['"Amatic SC"', 'cursive'],
+                        'script-en': ['"Caveat"', 'cursive'],
+                        'serif-kr': ['"Gowun Batang"', 'serif'],
+                        'sans-kr': ['"Pretendard"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 디자인 시스템 기반 아날로그 종이 질감 효과 */
+        body {
+            background-color: #DCE8F2;
+            color: #4A3321;
+            font-family: 'Pretendard', sans-serif;
+            background-image: 
+                radial-gradient(rgba(74, 51, 33, 0.04) 1px, transparent 0),
+                radial-gradient(rgba(164, 198, 94, 0.06) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            overflow-x: hidden;
+        }
+
+        /* 세로 텍스트 장식 (포스터 무드) */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        /* 수채화/과슈 느낌의 부드러운 그림자 */
+        .gouache-shadow {
+            box-shadow: 0 10px 30px -5px rgba(74, 51, 33, 0.1);
+        }
+
+        /* 부드러운 부유 애니메이션 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #DCE8F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A4C65E;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blossom-pink selection:text-bark-brown">
+
+    <!-- 상단 내비게이션 바 -->
+    <header class="sticky top-0 z-40 bg-paper-white/80 backdrop-blur-md border-b border-bark-brown/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- 원형 스탬프 로고 -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-full border border-bark-brown flex items-center justify-center bg-willow-green/30 group-hover:bg-willow-green transition-colors">
+                    <span class="font-hand-en text-xl font-bold tracking-wider">N&B</span>
+                </div>
+                <span class="font-hand-kr text-2xl font-bold tracking-tight">자연 책방</span>
+            </a>
+
+            <!-- 메뉴 링크 -->
+            <nav class="hidden md:flex items-center gap-6 font-serif-kr text-sm font-bold">
+                <a href="#books" class="hover:text-meadow-green transition-colors">추천 도서</a>
+                <a href="#quiz" class="hover:text-meadow-green transition-colors">나만의 책 찾기</a>
+                <a href="#seasons" class="hover:text-meadow-green transition-colors">사계절 책장</a>
+                <a href="#guide" class="hover:text-meadow-green transition-colors">독서 산책법</a>
+                <a href="#guestbook" class="hover:text-meadow-green transition-colors">피크닉 독서록</a>
+            </nav>
+
+            <!-- 고1 북클럽 배지 -->
+            <div class="px-3.5 py-1 rounded-full bg-blossom-pink/70 border border-bark-brown/30 text-xs font-bold">
+                🌱 고1 자연 탐구 북클럽
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. 히어로 섹션 (버드나무 일러스트 & 레이어드 타이포그래피) -->
+    <section class="relative pt-10 pb-24 md:pt-16 md:pb-32 overflow-hidden">
+        <!-- 좌우 세로 영문 캡션 장식 (디자인 시스템 반영) -->
+        <div class="hidden lg:block absolute left-6 top-1/2 -translate-y-1/2 vertical-text font-script-en text-bark-brown/50 text-sm tracking-widest select-none">
+            In every walk with nature one receives far more than he seeks. +
+        </div>
+        <div class="hidden lg:block absolute right-6 top-1/2 -translate-y-1/2 vertical-text font-script-en text-bark-brown/50 text-sm tracking-widest select-none">
+            Spring Picnic Book Club &mdash; High School 1st Grade
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+            <!-- 상단 작은 스탬프 배지 -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-paper-white/80 border border-bark-brown/20 mb-6 gouache-shadow">
+                <span class="w-2 h-2 rounded-full bg-poppy-red"></span>
+                <span class="text-xs sm:text-sm font-serif-kr font-bold">따스한 봄날, 풀밭 위에서 펼치는 생태와 환경 이야기</span>
+            </div>
+
+            <!-- 레이어드 메인 타이틀 (거대한 핑크색 'N'과 손글씨 제목의 조화) -->
+            <div class="relative inline-block my-4">
+                <!-- 배경 거대 이니셜 -->
+                <span aria-hidden="true" class="font-script-en text-[140px] sm:text-[200px] md:text-[240px] leading-none text-blossom-pink select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 opacity-90">
+                    Nature
+                </span>
+                <h1 class="font-hand-kr text-5xl sm:text-7xl md:text-8xl font-bold text-bark-brown leading-tight drop-shadow-sm">
+                    자연이 들려주는 이야기
+                </h1>
+                <p class="font-hand-en text-2xl sm:text-3xl text-meadow-green tracking-widest mt-1">
+                    Spring Picnic &amp; Nature Books
+                </p>
+            </div>
+
+            <p class="max-w-xl mx-auto mt-6 text-sm sm:text-base font-serif-kr text-bark-brown/85 leading-relaxed bg-paper-white/60 backdrop-blur-sm p-4 rounded-2xl border border-bark-brown/10">
+                교과서 밖 진짜 자연을 만나고 싶은 고등학교 1학년 친구들을 위해 준비했어요.<br class="hidden sm:inline">
+                버드나무 아래 피크닉 돗자리를 펴듯, 편안한 마음으로 자연의 목소리에 귀 기울여 보세요.
+            </p>
+
+            <!-- CTA 버튼 -->
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="#books" class="px-7 py-3.5 rounded-full bg-meadow-green text-paper-white font-bold text-sm sm:text-base hover:bg-bark-brown transition-all gouache-shadow flex items-center gap-2">
+                    <span>추천 도서 펼쳐보기</span>
+                    <span>🌿</span>
+                </a>
+                <a href="#guestbook" class="px-7 py-3.5 rounded-full bg-paper-white/90 text-bark-brown border border-bark-brown/30 font-bold text-sm sm:text-base hover:bg-blossom-pink/40 transition-all">
+                    내 독서록 남기기 ✍️
+                </a>
+            </div>
+        </div>
+
+        <!-- 플랫 과슈 스타일 버드나무 & 언덕 SVG 일러스트 배경 -->
+        <div class="w-full mt-10 relative">
+            <svg viewBox="0 0 1440 280" class="w-full h-auto block" preserveAspectRatio="none">
+                <!-- 먼 바다/호수 실루엣 -->
+                <path d="M0,160 Q360,140 720,165 T1440,150 L1440,280 L0,280 Z" fill="#7CA3C4" opacity="0.45"/>
+                <!-- 뒷산/언덕 (연두색) -->
+                <path d="M0,190 Q420,120 880,185 T1440,160 L1440,280 L0,280 Z" fill="#A4C65E"/>
+                <!-- 앞쪽 초원 (올리브 그린) -->
+                <path d="M0,220 Q500,175 1020,225 T1440,200 L1440,280 L0,280 Z" fill="#7C9A48"/>
+                
+                <!-- 아기자기한 양귀비 다홍색 꽃들 (포인트 컬러) -->
+                <circle cx="220" cy="215" r="5" fill="#D94E34"/>
+                <circle cx="235" cy="222" r="4" fill="#D94E34"/>
+                <circle cx="210" cy="226" r="4.5" fill="#D94E34"/>
+                
+                <circle cx="1180" cy="205" r="5" fill="#D94E34"/>
+                <circle cx="1198" cy="212" r="4" fill="#D94E34"/>
+                <circle cx="1165" cy="216" r="3.5" fill="#D94E34"/>
+
+                <!-- 미니멀 피크닉 돗자리 & 책 읽는 사람 실루엣 -->
+                <polygon points="680,225 760,220 780,242 665,246" fill="#F8F9FA" opacity="0.9"/>
+                <circle cx="715" cy="205" r="6" fill="#4A3321"/>
+                <path d="M707,213 Q715,210 723,213 L726,232 L704,232 Z" fill="#F4D5D8"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 2. 추천 도서 큐레이션 섹션 -->
+    <section id="books" class="py-16 md:py-24 bg-meadow-green/15 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- 섹션 헤더 -->
+            <div class="text-center mb-14 relative">
+                <span aria-hidden="true" class="font-script-en text-8xl sm:text-9xl text-blossom-pink/80 absolute left-1/2 -translate-x-1/2 -top-8 -z-10 select-none">
+                    Books
+                </span>
+                <span class="text-xs font-bold tracking-widest uppercase text-meadow-green bg-paper-white px-3 py-1 rounded-full border border-bark-brown/15">
+                    Curated for 10th Graders
+                </span>
+                <h2 class="font-hand-kr text-4xl sm:text-5xl font-bold mt-3 text-bark-brown">
+                    풀밭 위에서 만나는 인생 자연 책 4선
+                </h2>
+                <p class="font-serif-kr text-sm sm:text-base text-bark-brown/80 mt-2">
+                    책 카드를 클릭하면 줄거리와 고1 추천 포인트를 자세히 볼 수 있어요!
+                </p>
+            </div>
+
+            <!-- 도서 카드 그리드 -->
+            <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- JavaScript로 카드가 동적 렌더링됩니다 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- [신규 섹션 1] 나와 닮은 자연 책 찾기 (인터랙티브 추천 퀴즈) -->
+    <section id="quiz" class="py-16 md:py-24 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-paper-white/85 backdrop-blur-md rounded-3xl p-6 sm:p-12 border border-bark-brown/15 gouache-shadow relative overflow-hidden">
+                <!-- 좌측 상단 연두색 포인트 장식 -->
+                <div class="w-36 h-36 rounded-full bg-willow-green/30 absolute -left-10 -top-10 pointer-events-none"></div>
+
+                <div class="text-center mb-8 relative z-10">
+                    <span class="font-hand-en text-2xl text-meadow-green tracking-wider">Find Your Nature Book</span>
+                    <h2 class="font-hand-kr text-4xl sm:text-5xl font-bold text-bark-brown mt-1">
+                        오늘 내 기분에 딱 맞는 자연 책은?
+                    </h2>
+                    <p class="font-serif-kr text-sm sm:text-base text-bark-brown/80 mt-2">
+                        지금 가장 끌리는 선택지를 고르면 고1 맞춤형 자연 도서를 처방해 드려요!
+                    </p>
+                </div>
+
+                <!-- 퀴즈 컨테이너 -->
+                <div id="quiz-container" class="max-w-xl mx-auto relative z-10">
+                    <div id="quiz-step-box" class="bg-spring-sky/45 rounded-2xl p-6 border border-bark-brown/15">
+                        <div class="flex items-center justify-between text-xs font-bold text-bark-brown/60 mb-3">
+                            <span id="quiz-progress">질문 1 / 3</span>
+                            <span>🌱 취향 탐색 중</span>
+                        </div>
+                        <h3 id="quiz-question" class="font-serif-kr text-lg sm:text-xl font-bold text-bark-brown mb-5">
+                            질문 내용이 여기에 표시됩니다.
+                        </h3>
+                        <div id="quiz-options" class="space-y-3">
+                            <!-- 선택지 버튼이 JS로 렌더링됩니다 -->
+                        </div>
+                    </div>
+
+                    <!-- 퀴즈 결과 박스 (초기 숨김) -->
+                    <div id="quiz-result-box" class="hidden bg-blossom-pink/35 rounded-2xl p-6 sm:p-8 border border-bark-brown/20 text-center">
+                        <span class="inline-block px-3 py-1 rounded-full bg-paper-white text-xs font-bold text-poppy-red mb-3">
+                            ✨ 당신을 위한 피크닉 추천 도서
+                        </span>
+                        <div id="result-icon" class="text-5xl my-2">🌿</div>
+                        <h3 id="result-book-title" class="font-hand-kr text-3xl sm:text-4xl font-bold text-bark-brown">
+                            추천 책 제목
+                        </h3>
+                        <p id="result-book-author" class="text-xs font-serif-kr text-bark-brown/70 mt-1 mb-4">
+                            저자 이름
+                        </p>
+                        <p id="result-book-desc" class="text-sm font-serif-kr text-bark-brown/90 leading-relaxed bg-paper-white/80 p-4 rounded-xl mb-6">
+                            추천 이유 설명
+                        </p>
+                        <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-full bg-bark-brown text-paper-white text-xs sm:text-sm font-bold hover:bg-meadow-green transition-colors">
+                            다시 테스트하기 🔄
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [신규 섹션 2] 사계절 자연 책장 & 키워드 탐구 -->
+    <section id="seasons" class="py-16 md:py-24 bg-seaside-blue/15 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10 relative">
+                <span aria-hidden="true" class="font-script-en text-8xl sm:text-9xl text-paper-white/80 absolute left-1/2 -translate-x-1/2 -top-8 -z-10 select-none">
+                    Seasons
+                </span>
+                <span class="text-xs font-bold tracking-widest uppercase text-seaside-blue bg-paper-white px-3 py-1 rounded-full border border-bark-brown/15">
+                    Four Seasons Archive
+                </span>
+                <h2 class="font-hand-kr text-4xl sm:text-5xl font-bold mt-3 text-bark-brown">
+                    사계절의 바람을 담은 자연 책장
+                </h2>
+                <p class="font-serif-kr text-sm sm:text-base text-bark-brown/80 mt-2">
+                    계절 탭을 눌러 계절마다 어울리는 자연 책과 핵심 생태 키워드를 확인해 보세요.
+                </p>
+            </div>
+
+            <!-- 계절 선택 탭 버튼 -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8" id="season-tabs">
+                <button onclick="selectSeason('spring')" data-season="spring" class="season-btn px-5 py-2.5 rounded-full text-sm font-bold border border-bark-brown/20 bg-blossom-pink text-bark-brown gouache-shadow transition-all">
+                    🌸 봄 (새싹과 깨어남)
+                </button>
+                <button onclick="selectSeason('summer')" data-season="summer" class="season-btn px-5 py-2.5 rounded-full text-sm font-bold border border-bark-brown/20 bg-paper-white/80 text-bark-brown hover:bg-willow-green/40 transition-all">
+                    🌿 여름 (초록의 생명력)
+                </button>
+                <button onclick="selectSeason('autumn')" data-season="autumn" class="season-btn px-5 py-2.5 rounded-full text-sm font-bold border border-bark-brown/20 bg-paper-white/80 text-bark-brown hover:bg-poppy-red/20 transition-all">
+                    🍂 가을 (결실과 순환)
+                </button>
+                <button onclick="selectSeason('winter')" data-season="winter" class="season-btn px-5 py-2.5 rounded-full text-sm font-bold border border-bark-brown/20 bg-paper-white/80 text-bark-brown hover:bg-seaside-blue/30 transition-all">
+                    ❄️ 겨울 (기다림과 성찰)
+                </button>
+            </div>
+
+            <!-- 선택된 계절의 도서 & 키워드 카드 -->
+            <div id="season-content" class="bg-paper-white/90 rounded-3xl p-6 sm:p-10 border border-bark-brown/15 gouache-shadow">
+                <!-- JS로 동적 렌더링됩니다 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 인포그래픽 독서 가이드 (이미지 속 번호 배지 01~04 스타일) -->
+    <section id="guide" class="py-16 md:py-24 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="bg-paper-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-12 border border-bark-brown/15 gouache-shadow relative overflow-hidden">
+                <!-- 우측 상단 벚꽃 포인트 원형 장식 -->
+                <div class="w-40 h-40 rounded-full bg-blossom-pink/50 absolute -right-10 -top-10 pointer-events-none"></div>
+
+                <div class="text-center mb-10">
+                    <span class="font-hand-en text-2xl text-poppy-red tracking-wider">Picnic Reading Guide</span>
+                    <h2 class="font-hand-kr text-3xl sm:text-5xl font-bold mt-1">
+                        자연 책을 더 깊이 즐기는 4가지 산책법
+                    </h2>
+                </div>
+
+                <!-- 넘버링 콜아웃 배지 레이아웃 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+                    <!-- 01 -->
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-spring-sky/40 border border-bark-brown/15 hover:bg-spring-sky/70 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-paper-white border border-bark-brown flex items-center justify-center font-hand-en text-xl font-bold shrink-0">
+                            01
+                        </div>
+                        <div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-paper-white/90 border border-bark-brown/30 text-xs font-bold mb-1.5">
+                                배경지식 연결하기
+                            </div>
+                            <h3 class="font-serif-kr font-bold text-base sm:text-lg">통합과학 수업과 연결해 읽기</h3>
+                            <p class="text-xs sm:text-sm text-bark-brown/80 mt-1 leading-relaxed">
+                                고1 통합과학의 '생태계와 환경', '생물 다양성' 단원을 떠올리며 읽으면 책 속 개념이 훨씬 생생하게 다가옵니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-willow-green/25 border border-bark-brown/15 hover:bg-willow-green/40 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-paper-white border border-bark-brown flex items-center justify-center font-hand-en text-xl font-bold shrink-0">
+                            02
+                        </div>
+                        <div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-paper-white/90 border border-bark-brown/30 text-xs font-bold mb-1.5">
+                                오감으로 상상하기
+                            </div>
+                            <h3 class="font-serif-kr font-bold text-base sm:text-lg">숲속 풍경을 머릿속으로 그리기</h3>
+                            <p class="text-xs sm:text-sm text-bark-brown/80 mt-1 leading-relaxed">
+                                저자가 묘사하는 바람 소리, 풀 냄새, 계절의 색감을 천천히 상상하며 마치 소풍을 온 것처럼 여유롭게 읽어보세요.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 03 -->
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-blossom-pink/40 border border-bark-brown/15 hover:bg-blossom-pink/60 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-paper-white border border-bark-brown flex items-center justify-center font-hand-en text-xl font-bold shrink-0">
+                            03
+                        </div>
+                        <div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-paper-white/90 border border-bark-brown/30 text-xs font-bold mb-1.5">
+                                질문 던지기
+                            </div>
+                            <h3 class="font-serif-kr font-bold text-base sm:text-lg">우리 동네 자연에 대입해 보기</h3>
+                            <p class="text-xs sm:text-sm text-bark-brown/80 mt-1 leading-relaxed">
+                                책 속의 환경 변화나 식물의 이야기가 내가 매일 걷는 등굣길 가로수와 하천에는 어떻게 나타나고 있는지 관찰해 보세요.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 04 -->
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-seaside-blue/25 border border-bark-brown/15 hover:bg-seaside-blue/40 transition-colors">
+                        <div class="w-10 h-10 rounded-full bg-paper-white border border-bark-brown flex items-center justify-center font-hand-en text-xl font-bold shrink-0">
+                            04
+                        </div>
+                        <div>
+                            <div class="inline-block px-3 py-0.5 rounded-full bg-paper-white/90 border border-bark-brown/30 text-xs font-bold mb-1.5">
+                                기록과 공유
+                            </div>
+                            <h3 class="font-serif-kr font-bold text-base sm:text-lg">한 문장 채집하기</h3>
+                            <p class="text-xs sm:text-sm text-bark-brown/80 mt-1 leading-relaxed">
+                                네잎클로버를 책갈피에 끼우듯, 마음을 울린 문장 하나를 골라 아래 피크닉 독서록에 기록해 친구들과 나누어 보세요.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 인터랙티브 섹션: 피크닉 돗자리 독서록 -->
+    <section id="guestbook" class="py-16 md:py-24 bg-willow-green/20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="font-script-en text-2xl text-meadow-green">Share Your Thoughts</span>
+                <h2 class="font-hand-kr text-4xl sm:text-5xl font-bold text-bark-brown mt-1">
+                    피크닉 돗자리 위 독서 엽서
+                </h2>
+                <p class="font-serif-kr text-sm sm:text-base text-bark-brown/80 mt-2">
+                    감명 깊게 읽은 자연 책과 나만의 한 줄 감상을 남겨주세요!
+                </p>
+            </div>
+
+            <!-- 독서록 작성 폼 -->
+            <form id="review-form" class="bg-paper-white/90 p-6 sm:p-8 rounded-3xl border border-bark-brown/20 gouache-shadow max-w-2xl mx-auto mb-12">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <label for="reviewer-name" class="block text-xs font-bold mb-1.5 text-bark-brown/80">닉네임 (예: 1학년 3반 김자연)</label>
+                        <input type="text" id="reviewer-name" required placeholder="이름 또는 닉네임" 
+                               class="w-full px-4 py-2.5 rounded-xl bg-spring-sky/40 border border-bark-brown/20 text-sm focus:outline-none focus:border-meadow-green">
+                    </div>
+                    <div>
+                        <label for="book-title-input" class="block text-xs font-bold mb-1.5 text-bark-brown/80">읽은 책 제목</label>
+                        <input type="text" id="book-title-input" required placeholder="예: 침묵의 봄" 
+                               class="w-full px-4 py-2.5 rounded-xl bg-spring-sky/40 border border-bark-brown/20 text-sm focus:outline-none focus:border-meadow-green">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="review-content" class="block text-xs font-bold mb-1.5 text-bark-brown/80">나만의 한 줄 감상 / 인상 깊은 구절</label>
+                    <textarea id="review-content" rows="2" required placeholder="자연에 대해 새롭게 느낀 점을 자유롭게 적어주세요!" 
+                              class="w-full px-4 py-2.5 rounded-xl bg-spring-sky/40 border border-bark-brown/20 text-sm focus:outline-none focus:border-meadow-green"></textarea>
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2 text-xs text-bark-brown/70">
+                        <span>엽서 스티커:</span>
+                        <label class="cursor-pointer"><input type="radio" name="sticker" value="🌿" checked class="accent-meadow-green"> 🌿</label>
+                        <label class="cursor-pointer"><input type="radio" name="sticker" value="🌸" class="accent-meadow-green"> 🌸</label>
+                        <label class="cursor-pointer"><input type="radio" name="sticker" value="🐞" class="accent-meadow-green"> 🐞</label>
+                        <label class="cursor-pointer"><input type="radio" name="sticker" value="🌊" class="accent-meadow-green"> 🌊</label>
+                    </div>
+                    <button type="submit" class="px-6 py-2.5 rounded-full bg-bark-brown text-paper-white text-sm font-bold hover:bg-meadow-green transition-colors">
+                        엽서 붙이기 📌
+                    </button>
+                </div>
+            </form>
+
+            <!-- 등록된 독서 엽서 목록 -->
+            <div id="review-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                <!-- 초기 샘플 엽서 및 사용자 추가 엽서가 표시됩니다 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-bark-brown text-paper-white/80 py-10 text-center text-xs sm:text-sm font-serif-kr">
+        <div class="max-w-4xl mx-auto px-4">
+            <p class="font-hand-kr text-2xl text-willow-green mb-2">자연이 들려주는 이야기</p>
+            <p>고등학교 1학년 학생들을 위한 감성 자연·생태 도서 큐레이션 프로젝트</p>
+            <p class="mt-4 text-paper-white/50 text-xs">Design inspired by Spring Picnic Bliss Palette &amp; Illustration Guide</p>
+        </div>
+    </footer>
+
+    <!-- 책 상세 정보 모달 (팝업) -->
+    <div id="book-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bark-brown/50 backdrop-blur-sm">
+        <div class="bg-paper-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-bark-brown/20 gouache-shadow relative animate-float">
+            <button id="close-modal" class="absolute right-5 top-5 w-8 h-8 rounded-full bg-spring-sky/60 hover:bg-blossom-pink flex items-center justify-center text-bark-brown font-bold transition-colors">
+                ✕
+            </button>
+            <div id="modal-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-3 bg-willow-green/30 text-bark-brown">
+                카테고리
+            </div>
+            <h3 id="modal-title" class="font-hand-kr text-3xl sm:text-4xl font-bold text-bark-brown">책 제목</h3>
+            <p id="modal-author" class="text-xs sm:text-sm text-bark-brown/70 font-serif-kr mt-1 mb-4">저자 정보</p>
+            
+            <div class="p-4 rounded-2xl bg-blossom-pink/30 border border-bark-brown/10 mb-4">
+                <p class="text-xs font-bold text-poppy-red mb-1">📖 책 속의 한 문장</p>
+                <p id="modal-quote" class="font-serif-kr text-sm italic text-bark-brown leading-relaxed">
+                    "인용구"
+                </p>
+            </div>
+
+            <div class="space-y-3 text-sm text-bark-brown/90 leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-meadow-green text-xs uppercase tracking-wider mb-1">줄거리 요약</h4>
+                    <p id="modal-summary">줄거리 내용</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-meadow-green text-xs uppercase tracking-wider mb-1">💡 고1 추천 포인트</h4>
+                    <p id="modal-recommend">추천 이유</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 커스텀 알림 토스트 메시지 (alert 대체) -->
+    <div id="toast-msg" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-bark-brown text-paper-white text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        피크닉 돗자리에 독서 엽서가 추가되었어요! 🌿
+    </div>
+
+    <script>
+        // 1. 고1 추천 자연 도서 데이터
+        const booksData = [
+            {
+                id: 1,
+                title: "침묵의 봄",
+                author: "레이첼 카슨 저",
+                category: "환경 고전 · 생태학",
+                color: "bg-willow-green/30",
+                accent: "#A4C65E",
+                icon: "🐦",
+                quote: "자연은 침묵하지 않는다. 다만 우리가 그 소리를 듣지 않으려 할 뿐이다.",
+                summary: "무분별한 살충제(DDT) 사용이 생태계 먹이사슬을 어떻게 파괴하고, 봄이 와도 새소리가 들리지 않는 '침묵의 봄'을 불러오는지 과학적 근거로 경고한 환경 운동의 기념비적인 책입니다.",
+                recommend: "고1 통합과학 '생태계 평형' 단원과 직결되는 필독서입니다. 과학적 글쓰기와 환경 윤리에 관심이 있다면 꼭 읽어보세요!"
+            },
+            {
+                id: 2,
+                title: "나무를 심은 사람",
+                author: "장 지오노 저",
+                category: "생태 소설 · 감동",
+                color: "bg-blossom-pink/45",
+                accent: "#F4D5D8",
+                icon: "🌳",
+                quote: "한 사람이 가진 위대함을 알기 위해서는 오랜 세월에 걸쳐 그의 행적을 지켜보아야 한다.",
+                summary: "황폐해진 프랑스 프로방스 지방의 산악 지대에 30여 년 동안 묵묵히 도토리를 심어 거대한 숲과 생명을 되살린 양치기 엘제아르 부피에의 감동적인 이야기입니다.",
+                recommend: "짧고 서정적인 문체로 시험 기간 틈틈이 읽기 좋습니다. 한 개인의 꾸준한 실천이 자연을 어떻게 바꿀 수 있는지 깊은 울림을 줍니다."
+            },
+            {
+                id: 3,
+                title: "랩 걸 (Lab Girl)",
+                author: "호프 자런 저",
+                category: "식물학 · 과학 에세이",
+                color: "bg-spring-sky/70",
+                accent: "#7CA3C4",
+                icon: "🌱",
+                quote: "씨앗은 기다릴 줄 안다. 자신이 싹을 틔울 완벽한 순간이 올 때까지 수백 년이라도 참고 기다린다.",
+                summary: "세계적인 식물학자 호프 자런이 나무와 식물의 경이로운 생존 전략을 자신의 연구 인생과 엮어 풀어낸 아름답고 유머러스한 과학 에세이입니다.",
+                recommend: "식물을 단순한 배경이 아닌 치열하게 살아가는 생명체로 바라보게 해줍니다. 이공계 진로를 꿈꾸는 고1 학생들에게 특히 추천해요!"
+            },
+            {
+                id: 4,
+                title: "모래 군의 열두 달",
+                author: "알도 레오폴드 저",
+                category: "대지 윤리 · 자연 에세이",
+                color: "bg-meadow-green/25",
+                accent: "#7C9A48",
+                icon: "🌾",
+                quote: "우리는 대지를 우리가 소유한 상품으로 보기 때문에 대지를 학대한다. 대지를 우리가 속한 공동체로 볼 때 비로소 사랑과 존중으로 대할 수 있다.",
+                summary: "위스콘신주 모래 군의 버려진 농장에서 사계절을 보내며 관찰한 야생 동식물의 기록과, 인간과 자연이 공존해야 한다는 '대지 윤리'를 담은 책입니다.",
+                recommend: "사회·윤리 과목과 자연 과학을 융합하여 생각할 거리를 던져줍니다. 자연을 대하는 인간의 태도를 성찰할 수 있습니다."
+            }
+        ];
+
+        // 2. 초기 샘플 독서 엽서 데이터
+        const initialReviews = [
+            {
+                name: "1학년 2반 박서연",
+                book: "나무를 심은 사람",
+                content: "매일 조금씩 도토리를 심는 할아버지의 모습에서 작은 실천의 힘을 배웠어요. 우리 학교 화단도 가꿔보고 싶어졌어요!",
+                sticker: "🌿",
+                bg: "bg-paper-white"
+            },
+            {
+                name: "1학년 5반 이준호",
+                book: "침묵의 봄",
+                content: "통합과학 시간에 배운 생물 농축이 실제로 얼마나 무서운 결과를 낳는지 알게 되었습니다. 편리함 뒤에 숨은 자연의 아픔을 생각하게 돼요.",
+                sticker: "🐞",
+                bg: "bg-blossom-pink/30"
+            },
+            {
+                name: "1학년 1반 최지우",
+                book: "랩 걸",
+                content: "길가에 핀 잡초와 가로수도 치열하게 살아가고 있다는 문장이 너무 좋았어요. 식물학자라는 직업이 정말 멋져 보입니다!",
+                sticker: "🌸",
+                bg: "bg-spring-sky/50"
+            }
+        ];
+
+        // 도서 카드 렌더링 함수
+        function renderBooks() {
+            const grid = document.getElementById('book-grid');
+            grid.innerHTML = booksData.map((book, idx) => `
+                <article onclick="openBookModal(${book.id})" 
+                         class="cursor-pointer group bg-paper-white/90 rounded-3xl p-6 border border-bark-brown/15 gouache-shadow hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                    <!-- 상단 엽서 우표/번호 배지 -->
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-8 h-8 rounded-full border border-bark-brown/40 flex items-center justify-center font-hand-en text-lg font-bold bg-paper-white">
+                            0${idx + 1}
+                        </span>
+                        <span class="text-xs font-bold px-3 py-1 rounded-full ${book.color} text-bark-brown">
+                            ${book.category}
+                        </span>
+                    </div>
+
+                    <!-- 일러스트 아이콘 영역 -->
+                    <div class="h-32 rounded-2xl ${book.color} flex items-center justify-center text-5xl mb-5 group-hover:scale-105 transition-transform">
+                        ${book.icon}
+                    </div>
+
+                    <!-- 책 정보 -->
+                    <div>
+                        <h3 class="font-hand-kr text-3xl font-bold text-bark-brown group-hover:text-meadow-green transition-colors">
+                            ${book.title}
+                        </h3>
+                        <p class="text-xs font-serif-kr text-bark-brown/70 mt-1">${book.author}</p>
+                        <p class="text-xs text-bark-brown/80 mt-3 line-clamp-2 leading-relaxed">
+                            ${book.summary}
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-bark-brown/10 flex items-center justify-between text-xs font-bold text-meadow-green">
+                        <span>자세히 읽기</span>
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // 독서 엽서 렌더링 함수
+        function renderReviews() {
+            const list = document.getElementById('review-list');
+            list.innerHTML = initialReviews.map(item => `
+                <div class="${item.bg} p-5 rounded-2xl border border-bark-brown/15 gouache-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-willow-green/30 text-bark-brown">
+                                📖 ${escapeHTML(item.book)}
+                            </span>
+                            <span class="text-xl">${item.sticker}</span>
+                        </div>
+                        <p class="font-serif-kr text-sm text-bark-brown leading-relaxed my-3">
+                            "${escapeHTML(item.content)}"
+                        </p>
+                    </div>
+                    <div class="text-right text-xs font-bold text-bark-brown/60 pt-2 border-t border-bark-brown/10">
+                        - ${escapeHTML(item.name)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // XSS 방지용 간단한 이스케이프 함수
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // 모달 열기/닫기 로직
+        const modal = document.getElementById('book-modal');
+        function openBookModal(bookId) {
+            const book = booksData.find(b => b.id === bookId);
+            if (!book) return;
+
+            document.getElementById('modal-badge').textContent = book.category;
+            document.getElementById('modal-title').textContent = `${book.icon} ${book.title}`;
+            document.getElementById('modal-author').textContent = book.author;
+            document.getElementById('modal-quote').textContent = `"${book.quote}"`;
+            document.getElementById('modal-summary').textContent = book.summary;
+            document.getElementById('modal-recommend').textContent = book.recommend;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        document.getElementById('close-modal').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+
+        // 독서록 폼 제출 처리
+        document.getElementById('review-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('reviewer-name');
+            const bookInput = document.getElementById('book-title-input');
+            const contentInput = document.getElementById('review-content');
+            const stickerInput = document.querySelector('input[name="sticker"]:checked');
+
+            const cardColors = ['bg-paper-white', 'bg-blossom-pink/30', 'bg-spring-sky/50', 'bg-willow-green/20'];
+            const randomBg = cardColors[Math.floor(Math.random() * cardColors.length)];
+
+            initialReviews.unshift({
+                name: nameInput.value.trim(),
+                book: bookInput.value.trim(),
+                content: contentInput.value.trim(),
+                sticker: stickerInput ? stickerInput.value : '🌿',
+                bg: randomBg
+            });
+
+            renderReviews();
+            e.target.reset();
+            showToast();
+        });
+
+        // 토스트 알림 표시
+        function showToast() {
+            const toast = document.getElementById('toast-msg');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2800);
+        }
+
+        // 3. [신규 기능 1] 나와 닮은 자연 책 찾기 퀴즈 로직
+        const quizQuestions = [
+            {
+                q: "시험이 끝난 주말, 가장 떠나고 싶은 피크닉 장소는?",
+                options: [
+                    { text: "🌸 벚꽃잎이 흩날리는 조용한 공원 잔디밭", type: "story" },
+                    { text: "🔬 신기한 곤충과 야생화가 가득한 숲속 생태길", type: "science" },
+                    { text: "🌊 파도 소리가 들리는 탁 트인 바닷가 언덕", type: "ethics" }
+                ]
+            },
+            {
+                q: "자연과 환경 문제를 볼 때 내가 더 궁금한 쪽은?",
+                options: [
+                    { text: "🧪 화학 물질과 생태계 먹이사슬의 과학적 원리", type: "science" },
+                    { text: "🌱 한 사람의 작은 행동이 세상을 바꾸는 감동 스토리", type: "story" },
+                    { text: "🌍 인간과 자연이 공존하기 위한 철학과 미래의 방향", type: "ethics" }
+                ]
+            },
+            {
+                q: "책을 읽을 때 내가 가장 좋아하는 스타일은?",
+                options: [
+                    { text: "📖 소설처럼 술술 읽히고 여운이 오래 남는 이야기", type: "story" },
+                    { text: "💡 새로운 지식과 흥미로운 실험 이야기가 담긴 에세이", type: "science" },
+                    { text: "✍️ 밑줄 그으며 깊이 생각하고 토론할 거리가 많은 책", type: "ethics" }
+                ]
+            }
+        ];
+
+        const quizResults = {
+            story: {
+                icon: "🌳",
+                title: "《나무를 심은 사람》 - 장 지오노",
+                author: "감성과 여운을 사랑하는 당신을 위한 추천",
+                desc: "황무지를 푸른 숲으로 바꾼 양치기의 조용하지만 위대한 여정을 담은 책이에요. 지친 학업 속에서 따뜻한 위로와 잔잔한 감동을 느끼고 싶은 날, 피크닉 돗자리 위에서 가볍게 펼치기 가장 좋습니다."
+            },
+            science: {
+                icon: "🌱",
+                title: "《랩 걸 (Lab Girl)》 - 호프 자런",
+                author: "호기심 많은 탐구형 고1을 위한 추천",
+                desc: "나무와 식물이 살아남기 위해 벌이는 치열하고 경이로운 생존 전략을 유쾌한 과학자의 시선으로 풀어냈어요. 통합과학과 생명과학에 흥미가 있다면 시간 가는 줄 모르고 빠져들 거예요!"
+            },
+            ethics: {
+                icon: "🐦",
+                title: "《침묵의 봄》 & 《모래 군의 열두 달》",
+                author: "깊이 있는 통찰과 토론을 즐기는 당신을 위한 추천",
+                desc: "우리가 당연하게 누리는 봄의 소리와 대지의 가치를 다시 바라보게 만드는 명저입니다. 환경 동아리 활동이나 수행평가 주제 탐구용으로도 최고의 영감을 줄 거예요."
+            }
+        };
+
+        let currentQuizStep = 0;
+        let quizScores = { story: 0, science: 0, ethics: 0 };
+
+        function renderQuizStep() {
+            const stepData = quizQuestions[currentQuizStep];
+            document.getElementById('quiz-progress').textContent = `질문 ${currentQuizStep + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-question').textContent = stepData.q;
+
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = stepData.options.map(opt => `
+                <button onclick="answerQuiz('${opt.type}')" 
+                        class="w-full text-left px-5 py-3.5 rounded-xl bg-paper-white/90 hover:bg-willow-green/35 border border-bark-brown/15 text-sm font-medium text-bark-brown transition-all flex items-center justify-between group">
+                    <span>${opt.text}</span>
+                    <span class="opacity-0 group-hover:opacity-100 transition-opacity text-meadow-green font-bold">선택 →</span>
+                </button>
+            `).join('');
+        }
+
+        function answerQuiz(type) {
+            quizScores[type]++;
+            currentQuizStep++;
+
+            if (currentQuizStep < quizQuestions.length) {
+                renderQuizStep();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-step-box').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+
+            // 가장 높은 점수의 유형 찾기
+            const topType = Object.keys(quizScores).reduce((a, b) => quizScores[a] >= quizScores[b] ? a : b);
+            const result = quizResults[topType];
+
+            document.getElementById('result-icon').textContent = result.icon;
+            document.getElementById('result-book-title').textContent = result.title;
+            document.getElementById('result-book-author').textContent = result.author;
+            document.getElementById('result-book-desc').textContent = result.desc;
+        }
+
+        function resetQuiz() {
+            currentQuizStep = 0;
+            quizScores = { story: 0, science: 0, ethics: 0 };
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-step-box').classList.remove('hidden');
+            renderQuizStep();
+        }
+
+        // 4. [신규 기능 2] 사계절 자연 책장 데이터 및 탭 전환 로직
+        const seasonBooksData = {
+            spring: {
+                badge: "🌸 SPRING · 생명의 기지개",
+                bgTint: "bg-blossom-pink/30",
+                headline: "꽃이 피고 새싹이 돋아나는 봄에 읽는 책",
+                keywords: ["#식물세밀화", "#꽃가루와벌", "#생물다양성", "#봄나물생태학"],
+                books: [
+                    { title: "식물의 책", author: "이소영 저", note: "식물 세밀화가가 들려주는 우리 주변 풀과 꽃의 다정한 이름 이야기" },
+                    { title: "벌의 사생활", author: "소피 릴리 저", note: "봄꽃을 피우는 작은 영웅, 꿀벌의 놀라운 사회와 생태계 역할 탐구" }
+                ]
+            },
+            summer: {
+                badge: "🌿 SUMMER · 짙어지는 초록과 바다",
+                bgTint: "bg-willow-green/25",
+                headline: "울창한 숲과 푸른 바다의 생명력을 만나는 책",
+                keywords: ["#기후위기", "#열대우림", "#해양생태계", "#탄소순환"],
+                books: [
+                    { title: "우리는 결국 지구를 위한 답을 찾을 것이다", author: "김백민 저", note: "기후과학자가 고1 학생들에게 전하는 지구 온난화와 미래의 해법" },
+                    { title: "바다의 마음", author: "칼 사피나 저", note: "푸른 바다 속 고래와 바다거북이 우리에게 보내는 생태 신호" }
+                ]
+            },
+            autumn: {
+                badge: "🍂 AUTUMN · 수확과 연결의 지혜",
+                bgTint: "bg-poppy-red/15",
+                headline: "단풍이 물들고 씨앗이 여무는 가을에 읽는 책",
+                keywords: ["#토양생태계", "#균근네트워크", "#공생관계", "#씨앗의이동"],
+                books: [
+                    { title: "나무의 노래", author: "데이비드 조지 해스컬 저", note: "숲속 나무들이 땅속 뿌리와 곰팡이를 통해 서로 대화하는 경이로운 세계" },
+                    { title: "오래된 미래", author: "헬레나 노르베리 호지 저", note: "자연과 조화를 이루며 자급자족하던 라다크 사람들의 지속 가능한 삶의 지혜" }
+                ]
+            },
+            winter: {
+                badge: "❄️ WINTER · 고요한 성찰과 기다림",
+                bgTint: "bg-seaside-blue/25",
+                headline: "하얀 눈 아래 봄을 준비하는 겨울에 읽는 책",
+                keywords: ["#동면과적응", "#극지방생태", "#환경윤리", "#인간과자연"],
+                books: [
+                    { title: "월든 (Walden)", author: "헨리 데이비드 소로 저", note: "숲속 호숫가 오두막에서 자연과 하나 되어 살아간 2년간의 사색 기록" },
+                    { title: "북극곰은 걷고 싶다", author: "남종영 저", note: "녹아내리는 빙하 위에서 지구 환경의 내일을 묻는 생생한 현장 르포" }
+                ]
+            }
+        };
+
+        function selectSeason(seasonKey) {
+            const data = seasonBooksData[seasonKey];
+            if (!data) return;
+
+            // 탭 버튼 스타일 업데이트
+            document.querySelectorAll('.season-btn').forEach(btn => {
+                if (btn.dataset.season === seasonKey) {
+                    btn.classList.remove('bg-paper-white/80');
+                    btn.classList.add('bg-bark-brown', 'text-paper-white', 'gouache-shadow');
+                } else {
+                    btn.classList.remove('bg-bark-brown', 'text-paper-white', 'gouache-shadow', 'bg-blossom-pink');
+                    btn.classList.add('bg-paper-white/80', 'text-bark-brown');
+                }
+            });
+
+            // 콘텐츠 영역 렌더링
+            const container = document.getElementById('season-content');
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-bark-brown/15">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full ${data.bgTint} text-xs font-bold text-bark-brown mb-2">
+                            ${data.badge}
+                        </span>
+                        <h3 class="font-hand-kr text-3xl sm:text-4xl font-bold text-bark-brown">
+                            ${data.headline}
+                        </h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${data.keywords.map(kw => `
+                            <span class="px-3 py-1 rounded-full bg-spring-sky/60 border border-bark-brown/15 text-xs font-bold text-bark-brown/80">
+                                ${kw}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    ${data.books.map(b => `
+                        <div class="p-5 rounded-2xl ${data.bgTint} border border-bark-brown/15 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <h4 class="font-hand-kr text-2xl sm:text-3xl font-bold text-bark-brown">📘 ${b.title}</h4>
+                                    <span class="text-xs font-serif-kr text-bark-brown/70">${b.author}</span>
+                                </div>
+                                <p class="text-sm font-serif-kr text-bark-brown/90 leading-relaxed mt-2">
+                                    ${b.note}
+                                </p>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // 초기 렌더링 실행
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBooks();
+            renderReviews();
+            renderQuizStep();
+            selectSeason('spring');
+        });
+    </script>
+</body>
+</html>
